@@ -1,0 +1,88 @@
+{
+  "mode": "AUTHORED_FIXTURE",
+  "runner": "docker",
+  "cases": [
+    {
+      "case": "calculator",
+      "status": "VERIFIED_CANDIDATE",
+      "seconds": 11.547,
+      "passport_consistent": true,
+      "reason": "Tests passed; human review required"
+    },
+    {
+      "case": "boundary",
+      "status": "VERIFIED_CANDIDATE",
+      "seconds": 3.297,
+      "passport_consistent": true,
+      "reason": "Tests passed; human review required"
+    },
+    {
+      "case": "empty_average",
+      "status": "VERIFIED_CANDIDATE",
+      "seconds": 3.187,
+      "passport_consistent": true,
+      "reason": "Tests passed; human review required"
+    },
+    {
+      "case": "validation",
+      "status": "VERIFIED_CANDIDATE",
+      "seconds": 3.547,
+      "passport_consistent": true,
+      "reason": "Tests passed; human review required"
+    },
+    {
+      "case": "return_value",
+      "status": "VERIFIED_CANDIDATE",
+      "seconds": 3.391,
+      "passport_consistent": true,
+      "reason": "Tests passed; human review required"
+    },
+    {
+      "case": "normalize",
+      "status": "VERIFIED_CANDIDATE",
+      "seconds": 3.5,
+      "passport_consistent": true,
+      "reason": "Tests passed; human review required"
+    },
+    {
+      "case": "list_filter",
+      "status": "VERIFIED_CANDIDATE",
+      "seconds": 3.297,
+      "passport_consistent": true,
+      "reason": "Tests passed; human review required"
+    },
+    {
+      "case": "parse",
+      "status": "VERIFIED_CANDIDATE",
+      "seconds": 3.266,
+      "passport_consistent": true,
+      "reason": "Tests passed; human review required"
+    },
+    {
+      "case": "discount",
+      "status": "VERIFIED_CANDIDATE",
+      "seconds": 3.532,
+      "passport_consistent": true,
+      "reason": "Tests passed; human review required"
+    },
+    {
+      "case": "multi_file",
+      "status": "VERIFIED_CANDIDATE",
+      "seconds": 3.546,
+      "passport_consistent": true,
+      "reason": "Tests passed; human review required"
+    },
+    {
+      "case": "multi_file_edit",
+      "status": "VERIFIED_CANDIDATE",
+      "seconds": 3.406,
+      "passport_consistent": true,
+      "reason": "Tests passed; human review required"
+    }
+  ],
+  "verified": 11,
+  "quarantine": "BLOCKED",
+  "preflight_stop": "HALTED",
+  "paid_ai_calls": 0,
+  "limitations": "No live AI, active cancellation, or external PR writes tested."
+}

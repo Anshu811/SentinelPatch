@@ -1,0 +1,2 @@
+# Python 3.10+ standard library only for CLI, dashboard and tests.
+# Docker Desktop / Docker Engine is optional and required for live verification.

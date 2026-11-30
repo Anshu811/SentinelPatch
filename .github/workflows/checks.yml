@@ -1,0 +1,20 @@
+name: SentinelPatch offline checks
+# Manual only: do not consume Actions quota automatically on push.
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - run: python smoke_dashboard.py
+      - run: python verify_passport.py evidence/example_passport.json
+      - run: python trap_pack_suite.py
+      - run: python benchmark.py
+      - run: node --check web/app.js

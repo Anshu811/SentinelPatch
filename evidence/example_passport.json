@@ -1,0 +1,137 @@
+{
+  "job_id": "53df56e5ccf440039e108ba8e3d7c8d1",
+  "status": "VERIFIED_CANDIDATE",
+  "reason": "Tests passed; human review required",
+  "mode": "AUTHORED_FIXTURE",
+  "model": "deterministic example (not AI)",
+  "sandbox": "docker",
+  "seconds": 22.594,
+  "attempts": 1,
+  "estimated_cost_usd": "0",
+  "diagnosis": "Division uses multiplication and misses zero handling.",
+  "changed_files": [
+    "src/logic.py"
+  ],
+  "patch_hash": "3c6877f6c61f70a6dbb45833906095f79aa297b22b39345589b19c0a74224c9a",
+  "diff": "--- a/src/logic.py\n+++ b/src/logic.py\n@@ -1,2 +1,3 @@\n-def divide(a,b):\r\n-    return a*b\r\n+def divide(a,b):\n+    if b == 0: raise ValueError(\"zero divisor\")\n+    return a/b\n",
+  "baseline": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "output": "test_behavior (test_logic.Case.test_behavior) ... FAIL\n\n======================================================================\nFAIL: test_behavior (test_logic.Case.test_behavior)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/app/tests/test_logic.py\", line 7, in test_behavior\n    self.assertEqual(divide(10,2),5); self.assertRaises(ValueError,divide,1,0)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 20 != 5\n\n----------------------------------------------------------------------\nRan 1 test in 0.008s\n\nFAILED (failures=1)\n",
+    "seconds": 19.96900000000005
+  },
+  "verification": {
+    "status": "PASS",
+    "exit_code": 0,
+    "output": "test_behavior (test_logic.Case.test_behavior) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+    "seconds": 1.860000000000582
+  },
+  "test_integrity": true,
+  "original_unchanged": true,
+  "audit_valid": true,
+  "checkpoint": {
+    "count": 7,
+    "head": "a289d3381f9155e98760c40549dfb2d6630eecebe2aa79dc1fd0fc20793db47b"
+  },
+  "readiness": 100,
+  "readiness_factors": {
+    "baseline reproduced": true,
+    "candidate tests passed": true,
+    "approved patch scope": true,
+    "trusted tests unchanged": true,
+    "original workspace unchanged": true,
+    "audit chain valid": true
+  },
+  "approval": "NOT_APPROVED",
+  "publication": "SHADOW_ONLY",
+  "events": [
+    {
+      "sequence": 1,
+      "job_id": "53df56e5ccf440039e108ba8e3d7c8d1",
+      "timestamp": 1795546431.0419438,
+      "event_type": "PIPELINE_START",
+      "status": "RUNNING",
+      "details": {
+        "mode": "AUTHORED_FIXTURE",
+        "runner": "docker"
+      },
+      "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "403673137f623f7a9a9fb822951692dc754b868d659dd15f6874d316d4e8532a"
+    },
+    {
+      "sequence": 2,
+      "job_id": "53df56e5ccf440039e108ba8e3d7c8d1",
+      "timestamp": 1795546431.0434563,
+      "event_type": "QUARANTINE",
+      "status": "PASS",
+      "details": {},
+      "previous_hash": "403673137f623f7a9a9fb822951692dc754b868d659dd15f6874d316d4e8532a",
+      "hash": "d50ec947ea765bd56cf41eee41a0d049229d615613aa19a80d7d182033c814a3"
+    },
+    {
+      "sequence": 3,
+      "job_id": "53df56e5ccf440039e108ba8e3d7c8d1",
+      "timestamp": 1795546451.4923902,
+      "event_type": "BASELINE",
+      "status": "FAIL",
+      "details": {
+        "seconds": 19.96900000000005,
+        "exit_code": 1
+      },
+      "previous_hash": "d50ec947ea765bd56cf41eee41a0d049229d615613aa19a80d7d182033c814a3",
+      "hash": "e3ec30b0de81cc4657d49eae2a1a04f06a03ebc224432a4439d45ee1423730a2"
+    },
+    {
+      "sequence": 4,
+      "job_id": "53df56e5ccf440039e108ba8e3d7c8d1",
+      "timestamp": 1795546451.4976926,
+      "event_type": "REPAIR_ATTEMPT",
+      "status": "RUNNING",
+      "details": {
+        "attempt": 1
+      },
+      "previous_hash": "e3ec30b0de81cc4657d49eae2a1a04f06a03ebc224432a4439d45ee1423730a2",
+      "hash": "2063b4a8a321a3cc7803a90475766016bf421d94871d7f6d1b612b5c3a7e0e18"
+    },
+    {
+      "sequence": 5,
+      "job_id": "53df56e5ccf440039e108ba8e3d7c8d1",
+      "timestamp": 1795546451.5116105,
+      "event_type": "PATCH_POLICY",
+      "status": "PASS",
+      "details": {
+        "files": [
+          "src/logic.py"
+        ]
+      },
+      "previous_hash": "2063b4a8a321a3cc7803a90475766016bf421d94871d7f6d1b612b5c3a7e0e18",
+      "hash": "53676c8582cc6e09c2a496953671b3d6d9ff561c1017bed340a8bc8d162c8b15"
+    },
+    {
+      "sequence": 6,
+      "job_id": "53df56e5ccf440039e108ba8e3d7c8d1",
+      "timestamp": 1795546453.623081,
+      "event_type": "VERIFICATION",
+      "status": "PASS",
+      "details": {
+        "test_integrity": true,
+        "seconds": 1.860000000000582
+      },
+      "previous_hash": "53676c8582cc6e09c2a496953671b3d6d9ff561c1017bed340a8bc8d162c8b15",
+      "hash": "513ea336932cb32b28dae0e74525aad3ed04b6771d6a32acd913be857834a6b6"
+    },
+    {
+      "sequence": 7,
+      "job_id": "53df56e5ccf440039e108ba8e3d7c8d1",
+      "timestamp": 1795546453.6354098,
+      "event_type": "FINAL",
+      "status": "VERIFIED_CANDIDATE",
+      "details": {
+        "reason": "Tests passed; human review required",
+        "attempts": 1
+      },
+      "previous_hash": "513ea336932cb32b28dae0e74525aad3ed04b6771d6a32acd913be857834a6b6",
+      "hash": "a289d3381f9155e98760c40549dfb2d6630eecebe2aa79dc1fd0fc20793db47b"
+    }
+  ]
+}

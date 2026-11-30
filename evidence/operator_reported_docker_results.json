@@ -1,0 +1,83 @@
+{
+  "provenance": "Transcribed from operator-provided V3.1 Windows terminal output; not rerun on Docker in packaging environment.",
+  "mode": "AUTHORED_FIXTURE",
+  "runner": "docker",
+  "cases": [
+    {
+      "case": "calculator",
+      "status": "VERIFIED_CANDIDATE",
+      "seconds": 19.844,
+      "passport_consistent": true
+    },
+    {
+      "case": "boundary",
+      "status": "VERIFIED_CANDIDATE",
+      "seconds": 2.906,
+      "passport_consistent": true
+    },
+    {
+      "case": "empty_average",
+      "status": "VERIFIED_CANDIDATE",
+      "seconds": 2.219,
+      "passport_consistent": true
+    },
+    {
+      "case": "validation",
+      "status": "VERIFIED_CANDIDATE",
+      "seconds": 2.36,
+      "passport_consistent": true
+    },
+    {
+      "case": "return_value",
+      "status": "VERIFIED_CANDIDATE",
+      "seconds": 2.437,
+      "passport_consistent": true
+    },
+    {
+      "case": "normalize",
+      "status": "VERIFIED_CANDIDATE",
+      "seconds": 2.188,
+      "passport_consistent": true
+    },
+    {
+      "case": "list_filter",
+      "status": "VERIFIED_CANDIDATE",
+      "seconds": 1.922,
+      "passport_consistent": true
+    },
+    {
+      "case": "parse",
+      "status": "VERIFIED_CANDIDATE",
+      "seconds": 2.047,
+      "passport_consistent": true
+    },
+    {
+      "case": "discount",
+      "status": "VERIFIED_CANDIDATE",
+      "seconds": 2.047,
+      "passport_consistent": true
+    },
+    {
+      "case": "multi_file",
+      "status": "VERIFIED_CANDIDATE",
+      "seconds": 2.125,
+      "passport_consistent": true
+    }
+  ],
+  "verified": 10,
+  "quarantine": "BLOCKED",
+  "preflight_stop": "HALTED",
+  "paid_ai_calls": 0,
+  "active_stop": {
+    "active_container_observed": true,
+    "runner_status": "HALTED",
+    "container_removed": true,
+    "stop_to_runner_exit_seconds": 0.625,
+    "paid_ai_calls": 0,
+    "github_writes": 0,
+    "result": "PASS"
+  },
+  "mean_seconds": 4.01,
+  "median_seconds": 2.204,
+  "limitations": "Authored repairs only. One reported active stop test. No live AI, unseen bug repair, or dashboard PR writes validated."
+}

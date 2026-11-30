@@ -1,0 +1,29 @@
+PASS: HTML, JS, CSS, health and state
+PASS: unauthorized POST rejected
+PASS: job creation, state and passport export
+PASS: stop and reset
+PASS: persistent settings and invalid input rejection
+PASS: non-Docker review reference rejected
+PASS: gated live-model endpoint rejected when disabled
+127.0.0.1 - - [30/Nov/2026 22:18:46] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 22:18:46] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 22:18:46] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 22:18:46] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 22:18:46] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 22:18:46] "POST /api/start HTTP/1.1" 403 -
+127.0.0.1 - - [30/Nov/2026 22:18:46] "POST /api/start HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 22:18:46] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 22:18:46] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 22:18:46] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 22:18:46] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 22:18:46] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 22:18:46] "GET /api/passport/f28e18b0704846ce9d5e5f197103b7b9 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 22:18:46] "POST /api/stop HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 22:18:47] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 22:18:47] "POST /api/reset HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 22:18:47] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 22:18:47] "POST /api/preferences HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 22:18:47] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 22:18:47] "POST /api/preferences HTTP/1.1" 400 -
+127.0.0.1 - - [30/Nov/2026 22:18:47] "POST /api/review-memory HTTP/1.1" 400 -
+127.0.0.1 - - [30/Nov/2026 22:18:47] "POST /api/live-model HTTP/1.1" 400 -

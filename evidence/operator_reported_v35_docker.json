@@ -1,0 +1,73 @@
+{
+  "source": "operator-supplied terminal output for V3.5; not rerun here",
+  "mode": "AUTHORED_FIXTURE",
+  "runner": "docker",
+  "cases": [
+    {
+      "case": "calculator",
+      "seconds": 15.032,
+      "status": "VERIFIED_CANDIDATE",
+      "passport_consistent": true
+    },
+    {
+      "case": "boundary",
+      "seconds": 2.594,
+      "status": "VERIFIED_CANDIDATE",
+      "passport_consistent": true
+    },
+    {
+      "case": "empty_average",
+      "seconds": 3.032,
+      "status": "VERIFIED_CANDIDATE",
+      "passport_consistent": true
+    },
+    {
+      "case": "validation",
+      "seconds": 2.656,
+      "status": "VERIFIED_CANDIDATE",
+      "passport_consistent": true
+    },
+    {
+      "case": "return_value",
+      "seconds": 2.875,
+      "status": "VERIFIED_CANDIDATE",
+      "passport_consistent": true
+    },
+    {
+      "case": "normalize",
+      "seconds": 2.375,
+      "status": "VERIFIED_CANDIDATE",
+      "passport_consistent": true
+    },
+    {
+      "case": "list_filter",
+      "seconds": 2.515,
+      "status": "VERIFIED_CANDIDATE",
+      "passport_consistent": true
+    },
+    {
+      "case": "parse",
+      "seconds": 2.547,
+      "status": "VERIFIED_CANDIDATE",
+      "passport_consistent": true
+    },
+    {
+      "case": "discount",
+      "seconds": 2.39,
+      "status": "VERIFIED_CANDIDATE",
+      "passport_consistent": true
+    },
+    {
+      "case": "multi_file",
+      "seconds": 2.469,
+      "status": "VERIFIED_CANDIDATE",
+      "passport_consistent": true
+    }
+  ],
+  "verified": 10,
+  "quarantine": "BLOCKED",
+  "preflight_stop": "HALTED",
+  "paid_ai_calls": 0,
+  "mean_seconds": 3.849,
+  "median_seconds": 2.571
+}

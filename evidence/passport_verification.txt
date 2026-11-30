@@ -1,0 +1,9 @@
+PASS | hash chain and checkpoint
+PASS | job identity
+PASS | final status
+PASS | runner and mode
+PASS | baseline failure
+PASS | candidate pass
+PASS | test and workspace integrity recorded
+PASS | diff hash matches
+Internal consistency only; cannot prove origin or complete software safety.

@@ -1,0 +1,2 @@
+track = "Developer Workflow"
+pitch = "Autonomous CI remediation agent that reproduces failures in isolated Docker, rejects False-Green fixes via hidden behavioral challenges, halts cleanly, and exports a tamper-evident Safety Passport."

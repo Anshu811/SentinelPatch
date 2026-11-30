@@ -1,0 +1,9 @@
+{
+  "active_container_observed": true,
+  "runner_status": "HALTED",
+  "container_removed": true,
+  "stop_to_runner_exit_seconds": 0.312,
+  "paid_ai_calls": 0,
+  "github_writes": 0,
+  "result": "PASS"
+}

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SentinelPatch | Repair command center</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="mark" aria-hidden="true">S</span>
+      <div>
+        <b>SentinelPatch</b>
+        <small>REPAIR COMMAND CENTER / 3.9</small>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="theme" class="secondary" type="button">Change theme</button>
+      <div id="status" class="pill" aria-live="polite">CONNECTING</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">SECURITY-FIRST CI REMEDIATION</div>
+        <h1>Repair with evidence.</h1>
+        <p>Reproduce failures, validate candidate patches and inspect the safety passport before human review.</p>
+      </div>
+      <div class="mode">
+        <b>Zero-budget demonstration</b>
+        <p>Authored fixtures by default. Optional installed local or live model uses explicit confirmation. CI preview is read-only. Draft publication requires separate explicit approval.</p>
+      </div>
+    </section>
+
+    <section class="metrics" id="metrics" aria-label="Summary metrics"></section>
+
+    <section class="panel" id="offline-panel">
+      <div class="eyebrow">OFFLINE FILE INSPECTOR</div>
+      <h2>Inspect exported Passport or JSONL trace</h2>
+      <div class="controls">
+        <label for="offlinefile">Load local <code>passport.json</code> or <code>audit.jsonl</code></label>
+        <input id="offlinefile" type="file" accept=".json,.jsonl">
+        <span id="offlinestatus" aria-live="polite">Available in both server and offline file modes.</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="sectionhead">
+        <div>
+          <div class="eyebrow">01 / OPERATIONS</div>
+          <h2>Run a repair scenario</h2>
+        </div>
+        <span id="running"></span>
+      </div>
+      <div class="controls">
+        <label for="case">Test scenario</label>
+        <select id="case"></select>
+        <label for="runner">Runner</label>
+        <select id="runner">
+          <option value="docker">Docker (isolated)</option>
+          <option value="fixture">Local (not isolated)</option>
+        </select>
+        <button id="start" type="button">Run fixture</button>
+        <button id="block" class="secondary" type="button">Test quarantine</button>
+        <button id="stop" class="danger" type="button">Emergency stop</button>
+        <button id="reset" class="secondary" type="button">Reset stop</button>
+      </div>
+      <div class="controls">
+        <button id="model" class="secondary" type="button" disabled>Run local AI repair</button>
+        <span id="modelstatus">Local model not configured</span>
+      </div>
+      <div class="controls">
+        <button id="livemodel" class="secondary" type="button" disabled>Run live AI repair</button>
+        <span id="livemodelstatus">Live AI disabled (zero-budget default)</span>
+      </div>
+      <p id="message" role="status" aria-live="polite"></p>
+      <p id="integration"></p>
+      <div class="controls">
+        <button id="ci" class="secondary" type="button">Check CI &amp; preview</button>
+        <button id="watch" class="secondary" type="button">Watch CI (5 min max)</button>
+        <label><input id="cilive" type="checkbox"> Use Live AI on CI failure</label>
+      </div>
+    </section>
+
+    <div class="split">
+      <section class="panel">
+        <div class="eyebrow">02 / TRACE</div>
+        <h2>Live activity</h2>
+        <div id="timeline" class="timeline" aria-live="polite">No active job.</div>
+      </section>
+      <section class="panel">
+        <div class="eyebrow">03 / HISTORY</div>
+        <h2>Repair jobs</h2>
+        <div id="history">No completed jobs.</div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="sectionhead">
+        <div>
+          <div class="eyebrow">04 / REVIEW</div>
+          <h2>Repair Safety Passport</h2>
+        </div>
+        <button id="download" class="secondary" type="button" disabled>Export JSON</button>
+      </div>
+      <div id="passport">Select a completed job to inspect its evidence.</div>
+      <div class="split evidence">
+        <div>
+          <h3>Baseline test evidence</h3>
+          <pre id="baseline">—</pre>
+        </div>
+        <div>
+          <h3>Candidate verification</h3>
+          <pre id="verification">—</pre>
+        </div>
+      </div>
+      <h3>Candidate diff</h3>
+      <pre id="diff">—</pre>
+      <div class="controls">
+        <button id="publish" class="secondary" type="button" disabled>Approve &amp; create draft PR</button>
+        <span id="publishstatus">Select a verified CI report.</span>
+        <button id="remember" class="secondary" type="button" disabled>Save local review reference</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="eyebrow">05 / IMPACT</div>
+      <h2>Recurring verified diagnoses</h2>
+      <p>Counts from retained reports; fixture repetition is not real-world incident frequency.</p>
+      <div id="incidents"></div>
+      <h2>Locally reviewed repair references</h2>
+      <p>Human-reviewed metadata only. Matching hashes are references, not authorization to reuse a patch.</p>
+      <div id="reviewmemory"></div>
+    </section>
+
+    <section class="panel">
+      <div class="eyebrow">06 / EVIDENCE ANALYTICS</div>
+      <h2>Results by execution mode</h2>
+      <p>Retained reports only; estimated costs are not provider bills.</p>
+      <div id="analytics"></div>
+    </section>
+
+    <section class="panel">
+      <div class="eyebrow">07 / CONFIGURATION</div>
+      <h2>Effective settings</h2>
+      <p>Repository, model and budget remain terminal-only. Local display and memory limits can be edited below. Lowering the memory limit removes older review references only.</p>
+      <div id="settings" class="passport-grid"></div>
+      <div class="controls">
+        <label for="historylimit">Report display limit</label>
+        <input id="historylimit" type="number" min="1" max="100" value="100">
+        <label for="memorylimit">Reviewed references retained</label>
+        <input id="memorylimit" type="number" min="1" max="100" value="25">
+        <button id="saveprefs" class="secondary" type="button">Save local settings</button>
+      </div>
+      <p id="prefstatus" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+      <div class="eyebrow">08 / RELIABILITY</div>
+      <h2>Persistent job lifecycle</h2>
+      <p>Interrupted jobs are not replayed. Review evidence and remote state before retrying.</p>
+      <div id="lifecycle"></div>
+      <h2>Shared budget accounting</h2>
+      <p>Local estimates only; outstanding reservations remain counted after restart.</p>
+      <div id="sharedbudget" class="passport-grid"></div>
+    </section>
+
+    <footer>Shadow mode • Human review required • Hash chaining is tamper-evident, not tamper-proof.</footer>
+  </main>
+</body>
+</html>
